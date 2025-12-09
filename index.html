@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOISHI — Cuisine Japonaise & Chinoise | Champigny</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f6f3ee;          /* blanc cassé principal */
+  --bg-soft:#efe8df;     /* beige doux pour les cartes */
+  --text:#2c231c;        /* brun foncé */
+  --muted:#7a6f65;       /* texte secondaire */
+  --accent:#c9a15a;      /* beige doré */
+}
+
+*{
+  margin:0;padding:0;box-sizing:border-box;
+  transition:background-color .35s,color .35s,transform .35s,box-shadow .35s,opacity .5s;
+}
+
+body{
+  font-family:Inter,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+a{text-decoration:none;color:inherit}
+
+/* PREMIUM SCROLL */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;z-index:50;
+  background:rgba(26,20,16,.75);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+nav .wrap{
+  max-width:1200px;margin:auto;padding:18px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+nav strong{letter-spacing:3px}
+nav .links{display:flex;gap:26px;align-items:center;font-size:.9rem}
+nav .links a{
+  position:relative;
+}
+nav .links a:after{
+  content:"";
+  position:absolute;left:0;bottom:-6px;
+  width:0;height:2px;background:var(--accent);
+  transition:width .35s ease;
+}
+nav .links a:hover:after{width:100%}
+
+.langs{display:flex;gap:10px;font-size:.8rem;opacity:.8}
+.langs span{cursor:pointer}
+.langs span.active{color:var(--accent)}
+
+/* HERO */
+header{
+  min-height:100vh;
+  display:flex;align-items:center;
+  background:
+    linear-gradient(to bottom,rgba(26,20,16,.55),rgba(26,20,16,1)),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover;
+}
+
+header .hero{
+  max-width:1200px;margin:auto;padding:0 24px;
+}
+
+h1{
+  font-size:clamp(2.6rem,6vw,4.5rem);
+  letter-spacing:6px;margin-bottom:20px;
+}
+
+section{padding:120px 24px}
+.container{max-width:1100px;margin:auto}
+h2{font-size:2rem;margin-bottom:40px;letter-spacing:2px}
+
+.about p,.contact p,.menu-item p{color:var(--muted)}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+.menu-item{
+  background:var(--bg-soft);
+  padding:35px;border-radius:18px;
+}
+.menu-item:hover{
+  transform:translateY(-6px);
+  box-shadow:0 30px 60px rgba(0,0,0,.45);
+}
+
+.infos{
+  display:grid;gap:40px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+.info-card{
+  background:var(--bg-soft);
+  padding:30px;border-radius:16px;
+}
+.info-card span{color:var(--accent)}
+
+footer{
+  padding:50px 24px;text-align:center;
+  border-top:1px solid rgba(255,255,255,.06);
+  color:var(--muted);font-size:.85rem;
+}
+@media(max-width:700px){nav .links{display:none}}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="wrap">
+    <strong>HOISHI</strong>
+    <div class="links">
+      <a href="#about" class="navlink">À propos</a>
+      <a href="#menu" class="navlink">Cuisine</a>
+      <a href="#infos" class="navlink">Infos</a>
+      <a href="#contact" class="navlink">Contact</a>
+      <div class="langs">
+        <span data-lang="fr" class="active">FR</span>
+        <span data-lang="en">EN</span>
+        <span data-lang="zh">中文</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero reveal">
+    <h1>HOISHI</h1>
+    <p id="hero-text"></p>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="container">
+    <h2 id="about-title"></h2>
+    <p id="about-text"></p>
+  </div>
+</section>
+
+<section id="menu" class="reveal">
+<div class="container">
+<h2 id="menu-title"></h2>
+<div class="menu-grid">
+<div class="menu-item"><h3>Sushis & Sashimis</h3><p id="m1"></p></div>
+<div class="menu-item"><h3>Ramen & Donburi</h3><p id="m2"></p></div>
+<div class="menu-item"><h3>Wok & Nouilles</h3><p id="m3"></p></div>
+<div class="menu-item"><h3>Spécialités chinoises</h3><p id="m4"></p></div>
+</div>
+</div>
+</section>
+
+<section id="infos" class="reveal">
+<div class="container">
+<h2 id="info-title"></h2>
+<div class="infos">
+<div class="info-card"><span>Adresse</span><p>89 Rue Jean Jaurès<br>Champigny-sur-Marne</p></div>
+<div class="info-card"><span>Horaires</span><p id="hours"></p></div>
+<div class="info-card"><span>Paiements</span><p id="pay"></p></div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact reveal">
+<div class="container">
+<h2 id="contact-title"></h2>
+<p id="phone"></p>
+<p>Email : contact@hoishi.fr</p>
+</div>
+</section>
+
+<footer>© 2025 HOISHI — Restaurant japonais & chinois · Champigny</footer>
+
+<script>
+/* SCROLL PREMIUM */
+const reveals=document.querySelectorAll('.reveal');
+const rs=()=>reveals.forEach((e,i)=>{
+if(e.getBoundingClientRect().top<window.innerHeight-120){
+setTimeout(()=>e.classList.add('active'),i*120);
+}});
+window.addEventListener('scroll',rs);rs();
+
+/* LANG CONTENT */
+const content={
+fr:{
+hero:"Cuisine japonaise & chinoise moderne. Une expérience sobre, chaleureuse et assumée au cœur de Champigny.",
+aboutT:"Notre identité",
+about:"HOISHI est un restaurant nouvelle génération mêlant traditions asiatiques et modernité.",
+menu:"Notre cuisine",
+m1:"Poissons frais, découpes précises, équilibre des saveurs.",
+m2:"Bouillons profonds, textures nettes, recettes maîtrisées.",
+m3:"Saisies minute, sauces maison, esprit asiatique authentique.",
+m4:"Cuissons traditionnelles, générosité et caractère.",
+info:"Informations",
+hours:"Lundi – Samedi<br>11h00 — 21h30<br>Dimanche fermé",
+pay:"CB · Espèces · Tickets restaurant",
+contact:"Contact",
+phone:"Téléphone : 01 23 45 67 89"
+},
+en:{
+hero:"Modern Japanese & Chinese cuisine. A refined and warm experience in the heart of Champigny.",
+aboutT:"Our identity",
+about:"HOISHI blends Asian tradition with contemporary culinary expression.",
+menu:"Our cuisine",
+m1:"Fresh fish, precise cuts, balanced flavors.",
+m2:"Rich broths, clean textures, mastered recipes.",
+m3:"Wok-fired dishes with authentic Asian spirit.",
+m4:"Traditional cooking, generous and bold flavors.",
+info:"Information",
+hours:"Monday – Saturday<br>11:00 AM — 9:30 PM<br>Sunday closed",
+pay:"Card · Cash · Meal vouchers",
+contact:"Contact",
+phone:"Phone: +33 1 23 45 67 89"
+},
+zh:{
+hero:"现代日式与中式料理，在尚皮尼市中心的精致用餐体验。",
+aboutT:"我们的理念",
+about:"HOISHI 将亚洲传统与现代美食完美融合。",
+menu:"我们的料理",
+m1:"新鲜鱼类，精准刀工，口味平衡。",
+m2:"浓郁汤底，层次分明，工艺精湛。",
+m3:"现炒锅气，地道亚洲风味。",
+m4:"传统烹饪，份量十足，风味浓厚。",
+info:"信息",
+hours:"周一至周六<br>11:00 — 21:30<br>周日休息",
+pay:"银行卡 · 现金 · 餐券",
+contact:"联系方式",
+phone:"电话：01 23 45 67 89"
+}
+};
+
+function setLang(l){
+document.querySelectorAll('.langs span').forEach(s=>s.classList.remove('active'));
+document.querySelector(`[data-lang="${l}"]`).classList.add('active');
+document.getElementById("hero-text").innerHTML=content[l].hero;
+document.getElementById("about-title").innerHTML=content[l].aboutT;
+document.getElementById("about-text").innerHTML=content[l].about;
+document.getElementById("menu-title").innerHTML=content[l].menu;
+["m1","m2","m3","m4"].forEach(k=>document.getElementById(k).innerHTML=content[l][k]);
+document.getElementById("info-title").innerHTML=content[l].info;
+document.getElementById("hours").innerHTML=content[l].hours;
+document.getElementById("pay").innerHTML=content[l].pay;
+document.getElementById("contact-title").innerHTML=content[l].contact;
+document.getElementById("phone").innerHTML=content[l].phone;
+}
+setLang("fr");
+document.querySelectorAll(".langs span").forEach(s=>s.onclick=()=>setLang(s.dataset.lang));
+
+/* CLICK NAV ANIMATION */
+document.querySelectorAll('.navlink').forEach(l=>{
+l.addEventListener('click',()=>{
+l.style.color='var(--accent)';
+setTimeout(()=>l.style.color='',300);
+});
+});
+</script>
+</body>
+</html>
